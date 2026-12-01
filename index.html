@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Zhang</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,500&family=Inter:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav class="nav">
+  <a href="#/about" data-route="about">About</a>
+  <a href="#/projects" data-route="projects">Project</a>
+  <a href="#/contact" data-route="contact">Contact</a>
+</nav>
+
+<!-- ===== 视图：首页（Frame 1.svg 还原） ===== -->
+<main class="view home current" id="view-home">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="intro">
+    <h1>Michael<br>Zhang</h1>
+    <div class="accent-bar" aria-hidden="true"></div>
+    <ul class="facts">
+      <li>I'm good at playing tennis</li>
+      <li>I like playing video game</li>
+      <li>I like sichuan's food</li>
+    </ul>
+  </div>
+  <div class="stickers">
+    <img class="sticker tennis" src="assets/icon-tennis.png" alt="Tennis">
+    <img class="sticker game" src="assets/icon-game.png" alt="Video game">
+    <img class="sticker food" src="assets/icon-food.png" alt="Food">
+  </div>
+</main>
+
+<!-- ===== 视图：About（01_About 1.svg 还原） ===== -->
+<main class="view about" id="view-about">
+  <div class="layout">
+    <div class="col-text">
+      <h1>About Me</h1>
+      <p class="tagline">Tennis player. Learner. Explorer.</p>
+      <div class="accent-bar" aria-hidden="true"></div>
+      <p class="bio">Hi! I'm Michael Zhang, a high school student who enjoys exploring different fields and challenging myself. I have a strong interest in tennis, biology, and environmental science. I enjoy learning how the world works and turning curiosity into new ideas.</p>
+      <div class="interests">
+        <div class="interest">
+          <img src="assets/icon-tennis.png" alt="Tennis">
+          <span>Tennis</span>
+        </div>
+        <div class="v-sep" aria-hidden="true"></div>
+        <div class="interest">
+          <img src="assets/icon-game.png" alt="Game">
+          <span>Game</span>
+        </div>
+        <div class="v-sep" aria-hidden="true"></div>
+        <div class="interest">
+          <img src="assets/icon-food.png" alt="Food">
+          <span>Food</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-photo">
+      <div class="deco-ring" aria-hidden="true"></div>
+      <div class="deco-disc" aria-hidden="true"></div>
+      <div class="photo-wrap">
+        <img src="assets/tennis-court.jpg" alt="A tennis ball on a blue hard court">
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== 视图：Projects（02_Projects.svg 还原） ===== -->
+<main class="view projects" id="view-projects">
+  <h1 class="heading">My Projects</h1>
+  <p class="sub">A collection of my work and ideas.</p>
+  <div class="accent-bar" aria-hidden="true"></div>
+  <div class="cards">
+    <article class="card">
+      <img class="thumb" src="assets/proj-moss.jpg" alt="Green moss on a forest rock">
+      <div class="body">
+        <h2 class="card-title">Moss &amp; Air Quality</h2>
+        <span class="tag">Research Project</span>
+        <p class="desc">Exploring how moss can help capture air pollutants and its potential as a natural filter.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="assets/proj-dna.jpg" alt="DNA double helix under a microscope">
+      <div class="body">
+        <h2 class="card-title">E. coli DNA Extraction</h2>
+        <span class="tag">Biology Project</span>
+        <p class="desc">A lab project focused on extracting E. coli DNA and analyzing its purity.</p>
+      </div>
+    </article>
+    <article class="card">
+      <img class="thumb" src="assets/proj-calculus.jpg" alt="Colorful 3D mathematical surface">
+      <div class="body">
+        <h2 class="card-title">Calculus BC Exploration</h2>
+        <span class="tag">Math Project</span>
+        <p class="desc">Exploring convergence tests and infinite series through mathematical visualization.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ===== 视图：Contact（03_Contact.svg 还原） ===== -->
+<main class="view contact" id="view-contact">
+  <h1 class="heading">Contact</h1>
+  <p class="sub">Let's connect!</p>
+  <div class="accent-bar" aria-hidden="true"></div>
+  <div class="contact-list">
+    <div class="row">
+      <svg class="mail" viewBox="0 0 26 19" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="17" rx="2" stroke-width="1.6"/>
+        <path d="M2.5 2.5 L13 11 L23.5 2.5" stroke-width="1.6"/>
+      </svg>
+      <a href="mailto:your.email@example.com">your.email@example.com</a>
+    </div>
+    <div class="row">
+      <svg class="pin" viewBox="0 0 26 30" aria-hidden="true">
+        <path d="M13 28 C9.5 23.5 2 16.5 2 11.5 C2 5.7 6.9 1.5 13 1.5 C19.1 1.5 24 5.7 24 11.5 C24 16.5 16.5 23.5 13 28 Z" stroke-width="1.6"/>
+        <circle cx="13" cy="11.5" r="3.4" stroke-width="1.6"/>
+      </svg>
+      <span>Your city, country</span>
+    </div>
+    <div class="row">
+      <span style="width:26px;flex:none" aria-hidden="true"></span>
+      <a href="#">LinkedIn · Add your profile link</a>
+    </div>
+  </div>
+  <div class="visual" aria-hidden="true">
+    <div class="deco-circle"></div>
+    <div class="ball"><img src="assets/contact-ball.jpg" alt="Close-up of a tennis ball"></div>
+  </div>
+  <div class="footer-line"></div>
+  <p class="copyright">© Michael Zhang · Personal Portfolio</p>
+</main>
+
+<script>
+  // ===== hash 路由：#/ 首页，#/about 关于，#/projects 项目，#/contact 联系 =====
+  var routes = {
+    '': 'view-home',
+    '#/': 'view-home',
+    '#/about': 'view-about',
+    '#/projects': 'view-projects',
+    '#/contact': 'view-contact'
+  };
+  function router() {
+    var hash = location.hash || '#/';
+    var id = routes[hash] || 'view-home';
+    document.querySelectorAll('.view').forEach(function (v) {
+      v.classList.toggle('current', v.id === id);
+    });
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === hash);
+    });
+    document.body.classList.toggle('route-home', id === 'view-home');
+    document.body.classList.toggle('route-about', id === 'view-about');
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', router);
+  router();
+</script>
+</body>
+</html>

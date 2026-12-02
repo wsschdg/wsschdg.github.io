@@ -1,0 +1,424 @@
+  /* ================= 设计变量（取自 Figma 导出的 SVG） ================= */
+  :root {
+    --ink: #111111;          /* 导航 / 主黑 */
+    --title-ink: #050505;    /* About 标题黑 */
+    --body-ink: #292929;     /* 正文深灰 */
+    --gray: #494646;         /* 首页陈述文字 */
+    --gray-2: #55585B;       /* About 副标题 / 标签 */
+    --green: #C8E34A;        /* 强调线 */
+    --green-2: #C6E34A;      /* About 强调线 */
+    --green-soft: #E8F1B8;   /* 圆环装饰 */
+    --green-fill: #F3F8DE;   /* 实心圆装饰 */
+    --hairline: #888888;     /* About 顶部细线 */
+    --separator: #BBBBBB;   /* 图标分隔竖线 */
+    --page-pad: 80px;       /* 设计稿左右边距 */
+    --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--body-ink);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ================= 导航（两个页面共用） ================= */
+  .nav {
+    height: 86px;
+    margin: 0 var(--page-pad);
+    border-bottom: 1.4px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 72px;
+  }
+  body.route-home .nav { border-bottom-color: #000; }
+  .nav a {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    position: relative;
+    transition: color .25s ease;
+  }
+  .nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 100%;
+    bottom: -6px;
+    height: 1.5px;
+    background: var(--green);
+    transition: right .25s ease;
+  }
+  .nav a:hover { color: #000; }
+  .nav a:hover::after { right: 0; }
+  .nav a.active { font-weight: 700; }
+  .nav a.active::after { right: 0; }
+
+  .view { display: none; }
+  .view.current { display: block; }
+
+  /* ================= 首页（Frame 1） ================= */
+  .home {
+    position: relative;
+    height: calc(100vh - 86px);
+    min-height: 814px;
+    overflow: hidden;
+  }
+  /* 右侧大圆环：圆心(1260,520) 外径580 描边44（坐标已扣除导航 86px） */
+  .home .ring {
+    position: absolute;
+    width: 580px; height: 580px;
+    left: 970px; top: 144px;
+    border: 44px solid var(--green-soft);
+    border-radius: 50%;
+  }
+  /* 三个兴趣图标：175px，沿圆环错落分布 */
+  .home .sticker {
+    position: absolute;
+    width: 175px; height: 175px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,.10));
+    transition: transform .35s ease;
+  }
+  .home .sticker:hover { transform: scale(1.06) rotate(-3deg); }
+  .home .sticker.tennis { left: 1031px; top: 115px; }
+  .home .sticker.game   { left: 912px;  top: 391px; }
+  .home .sticker.food   { left: 1125px; top: 592px; }
+
+  .home .intro {
+    position: relative;
+    padding: 50px 0 0 var(--page-pad);
+    max-width: 720px;
+  }
+  .home h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 165px;
+    line-height: 0.98;
+    color: #000;
+    letter-spacing: -0.01em;
+  }
+  .home .accent-bar {
+    width: 121px; height: 4px;
+    background: var(--green);
+    margin: 33px 0 85px 3px;
+  }
+  .home .facts {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 54px;
+    color: var(--gray);
+    list-style: none;
+  }
+
+  /* ================= About 页（01_About 1） ================= */
+  .about {
+    position: relative;
+    overflow: hidden;
+    padding: 0 0 60px var(--page-pad);
+  }
+  .about .layout { position: relative; }
+  /* —— 左栏文字 —— */
+  .about .col-text { position: relative; z-index: 2; padding-top: 132px; }
+  .about h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 92px;
+    line-height: 0.95;
+    color: var(--title-ink);
+    letter-spacing: -0.005em;
+  }
+  .about .tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--gray-2);
+    margin: 23px 0 24px;
+  }
+  .about .accent-bar {
+    width: 121px; height: 4px;
+    background: var(--green-2);
+    margin-bottom: 35px;
+  }
+  .about .bio {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 36px;
+    color: var(--body-ink);
+    max-width: 495px;
+  }
+  /* —— 底部兴趣图标行 —— */
+  .about .interests {
+    display: flex;
+    align-items: center;
+    margin-top: 119px;
+    padding-left: 16px;
+  }
+  .about .interest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 120px;
+  }
+  .about .interest img { width: 40px; height: 40px; object-fit: contain; transition: transform .3s ease; }
+  .about .interest:hover img { transform: scale(1.15); }
+  .about .interest span {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--gray-2);
+  }
+  .about .v-sep {
+    width: 1px; height: 90px;
+    background: var(--separator);
+    margin: 0 48px;
+    align-self: flex-start;
+    transform: translateY(-25px);
+  }
+  /* —— 右栏照片与装饰圆（按设计稿原始坐标，已扣除导航 86px） —— */
+  .about .col-photo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .about .photo-wrap {
+    position: absolute;
+    left: 607px; top: 126px;
+    width: 643px; height: 527px;
+    border-radius: 28px;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: auto;
+    box-shadow: 0 24px 48px rgba(0,0,0,.12);
+  }
+  .about .photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+  }
+  .about .photo-wrap:hover img { transform: scale(1.04); }
+  /* 装饰圆环：圆心(1298,271) 外径312 描边42 */
+  .about .deco-ring {
+    position: absolute;
+    width: 312px; height: 312px;
+    left: 1062px; top: 29px;
+    border: 42px solid var(--green-soft);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  /* 装饰实心圆：直径290 */
+  .about .deco-disc {
+    position: absolute;
+    width: 290px; height: 290px;
+    left: 1083px; top: 405px;
+    background: var(--green-fill);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  /* ================= Projects 页（02_Projects.svg） ================= */
+  .projects {
+    position: relative;
+    padding: 0 var(--page-pad) 60px;
+  }
+  .projects .heading, .contact .heading {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 76px;
+    line-height: 1;
+    color: var(--title-ink);
+    margin-top: 66px;
+  }
+  .projects .sub, .contact .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 27px;
+    font-weight: 500;
+    color: var(--gray-2);
+    margin: 22px 0 27px;
+  }
+  .contact .sub { margin-top: 30px; }
+  .projects .accent-bar, .contact .accent-bar {
+    width: 121px; height: 4px;
+    background: var(--green-2);
+  }
+  .projects .cards {
+    display: flex;
+    gap: 40px;
+    margin-top: 34px;
+  }
+  .card {
+    width: 400px;
+    height: 480px;
+    background: #fff;
+    border: 1.5px solid #E1E4E7;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.10);
+  }
+  .card .thumb {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .card .body {
+    padding: 22px 26px 0;
+  }
+  .card .card-title {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .card .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 19px;
+    background: var(--green-soft);
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--body-ink);
+    margin-bottom: 18px;
+  }
+  .card .desc {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 29px;
+    color: var(--body-ink);
+  }
+
+  /* ================= Contact 页（03_Contact.svg） ================= */
+  .contact {
+    position: relative;
+    overflow: hidden;
+    padding: 0 var(--page-pad) 40px;
+    min-height: 740px;
+  }
+  .contact .heading { margin-top: 84px; }
+  .contact .contact-list {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .contact .row {
+    display: flex;
+    align-items: center;
+    gap: 31px;
+    height: 42px;
+  }
+  .contact .row svg {
+    width: 26px;
+    stroke: var(--ink);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+  .contact .row svg.mail { height: 19px; }
+  .contact .row svg.pin { height: 30px; }
+  .contact .row a, .contact .row span {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--body-ink);
+    text-decoration: none;
+  }
+  .contact .row a:hover { text-decoration: underline; }
+  /* 右侧椭圆网球图 + 装饰环 */
+  .contact .visual {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .contact .deco-circle {
+    position: absolute;
+    width: 402px; height: 402px;
+    left: 849px; top: 193px;
+    border: 42px solid #EFF5D4;
+    border-radius: 50%;
+  }
+  .contact .ball {
+    position: absolute;
+    left: 980px; top: 134px;
+    width: 460px; height: 480px;
+    border-radius: 220px;
+    overflow: hidden;
+  }
+  .contact .ball img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .contact .footer-line {
+    position: absolute;
+    left: 80px; right: 80px;
+    top: 564px;
+    border-top: 1.4px solid var(--hairline);
+  }
+  .contact .copyright {
+    position: absolute;
+    left: 80px;
+    top: 588px;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--gray-2);
+  }
+
+  /* ================= 响应式 ================= */
+  @media (max-width: 1200px) {
+    .home h1 { font-size: 120px; }
+    .home .ring { left: auto; right: -160px; }
+    .home .sticker.tennis { left: auto; right: 60px; }
+    .home .sticker.game { left: auto; right: 200px; }
+    .home .sticker.food { left: auto; right: 40px; }
+    .about .col-photo { position: static; }
+    .about .photo-wrap { position: static; margin: 40px 0 0; width: 100%; max-width: 643px; }
+    .about .deco-ring, .about .deco-disc { display: none; }
+    .projects .cards { flex-wrap: wrap; }
+    .card { width: 100%; max-width: 400px; }
+    .contact .visual, .contact .footer-line { display: none; }
+    .contact { min-height: 0; }
+    .contact .copyright { position: static; margin-top: 48px; }
+  }
+  @media (max-width: 720px) {
+    :root { --page-pad: 24px; }
+    .nav { gap: 28px; height: 64px; }
+    .nav a { font-size: 16px; }
+    .home { height: auto; min-height: 0; padding-bottom: 40px; }
+    .home h1 { font-size: 64px; }
+    .home .facts { font-size: 22px; line-height: 44px; }
+    .home .ring { display: none; }
+    .home .sticker { position: static; width: 96px; height: 96px; }
+    .home .stickers { display: flex; gap: 24px; margin-top: 48px; padding-left: 24px; }
+    .about h1 { font-size: 56px; margin-top: 56px; }
+    .about .tagline { font-size: 20px; }
+    .about .bio { font-size: 17px; line-height: 30px; }
+    .about .interests { flex-wrap: wrap; gap: 24px; margin-top: 56px; padding-left: 0; }
+    .about .v-sep { display: none; }
+    .about .photo-wrap { margin-top: 48px; height: 320px; border-radius: 20px; }
+    .projects .heading, .contact .heading { font-size: 52px; margin-top: 56px; }
+    .projects .sub, .contact .sub { font-size: 20px; }
+    .projects .cards { margin-top: 32px; gap: 24px; }
+    .card { height: auto; }
+    .card .thumb { height: 200px; }
+    .contact .contact-list { margin-top: 32px; gap: 28px; }
+  }

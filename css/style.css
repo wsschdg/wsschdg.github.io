@@ -559,9 +559,45 @@
   }
   .cta:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(0,0,0,.14); }
 
+  /* ================= About 页：How Can I Help 区块 ================= */
+  .about .help { position: relative; z-index: 2; margin-top: 80px; }
+  .about .help-heading {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--title-ink);
+  }
+  .about .help-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--gray-2);
+    margin: 18px 0 30px;
+  }
+  .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .help-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fff;
+    border: 1.5px solid #E1E4E7;
+    border-radius: 18px;
+    padding: 28px;
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .help-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,.10); }
+  .help-icon { width: 56px; height: 56px; object-fit: contain; }
+  .help-icon.photo { object-fit: cover; border-radius: 50%; border: 3px solid var(--green-soft); }
+  .help-card h3 { font-family: var(--serif); font-size: 23px; font-weight: 700; color: var(--ink); }
+  .help-card p { font-family: var(--serif); font-size: 18px; line-height: 27px; color: var(--body-ink); flex: 1; }
+  .help-link { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--green-2); }
+
   /* ================= Service 页响应式 ================= */
   @media (max-width: 1200px) {
     .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .help-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 720px) {
     .nav { flex-wrap: wrap; height: auto; row-gap: 14px; padding: 14px 0; }
@@ -573,4 +609,8 @@
     .steps li { padding-left: 58px; font-size: 17px; line-height: 26px; }
     .steps li::before { width: 38px; height: 38px; font-size: 17px; }
     .cta { margin-top: 40px; }
+    .about .help { margin-top: 56px; }
+    .about .help-heading { font-size: 30px; }
+    .about .help-sub { font-size: 20px; }
+    .help-grid { grid-template-columns: 1fr; }
   }
